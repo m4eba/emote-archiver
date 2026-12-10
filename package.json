@@ -13,7 +13,8 @@
     "prettier": "prettier --write 'src/**/**/*.ts'",
     "lint": "eslint 'src/**/**/*.ts'",
     "lint-fix": "eslint 'src/**/**/*.ts' --fix",
-    "prepare": "husky install"
+    "prepare": "husky install",
+    "test:build": "tsc -b . && node --test test/emote.test.mjs"
   },
   "devDependencies": {
     "@types/debug": "^4.1.7",

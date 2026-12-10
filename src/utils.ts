@@ -63,5 +63,7 @@ export async function diffSave(
     await fs.promises.writeFile(path.join(outPath, outName), content);
     return true;
   }
-  return false;
+  // ALL_EMOTES=1 downloads every listed emote, not only those of a changed
+  // list: catches up on images missed while a CDN dropped Last-Modified.
+  return process.env['ALL_EMOTES'] === '1';
 }

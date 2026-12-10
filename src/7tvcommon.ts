@@ -28,6 +28,7 @@ export function extractEmoteSet(set: EmoteSet7tv): Emote[] {
         name: e.id + '-' + f.name,
         url: url + '/' + f.name,
         ext: '',
+        immutable: true,
       });
     });
   });
