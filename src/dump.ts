@@ -31,15 +31,23 @@ const CLIENT_SECRET = process.env['TWITCH_CLIENT_SECRET'];
 
 let token = '';
 
+// getToken sends the credentials in the body: node-fetch puts the request URL
+// in its error messages, which end up in the (shared) cron log.
 async function getToken(): Promise<string> {
-  const resp = await fetch(
-    `https://id.twitch.tv/oauth2/token?client_id=${CLIENT_ID}&client_secret=${CLIENT_SECRET}&grant_type=client_credentials&scope=user:read:email`,
-    {
-      method: 'POST',
-      signal: AbortSignal.timeout(5000),
-    }
-  );
+  const resp = await fetch('https://id.twitch.tv/oauth2/token', {
+    method: 'POST',
+    body: new URLSearchParams({
+      client_id: CLIENT_ID as string,
+      client_secret: CLIENT_SECRET as string,
+      grant_type: 'client_credentials',
+    }),
+    signal: AbortSignal.timeout(5000),
+  });
   const data = (await resp.json()) as any;
+  if (!resp.ok || typeof data.access_token !== 'string') {
+    console.log('unable to get twitch access token', resp.status, data.message);
+    process.exit(1);
+  }
   return data.access_token;
 }
 
@@ -126,7 +134,6 @@ async function emotes(name: string) {
   await fs.promises.mkdir(path.join(out, 'global'), { recursive: true });
 
   token = await getToken();
-  console.log('token', token);
 
   const context: Context = {
     out,
