@@ -126,7 +126,6 @@ async function emotes(name: string) {
   await fs.promises.mkdir(path.join(out, 'global'), { recursive: true });
 
   token = await getToken();
-  console.log('token', token);
 
   const context: Context = {
     out,
